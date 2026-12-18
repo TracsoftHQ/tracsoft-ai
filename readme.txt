@@ -1,0 +1,22 @@
+=== Tracsoft AI ===
+Version 1.0.0
+Requires WordPress 6.9 or later, PHP 8.0 or later, HTTPS and the WordPress MCP Adapter.
+License GPL-2.0-or-later. See LICENSE.
+
+An administrator chooses which abilities to expose. Each person connects an AI app with the site's MCP URL, signs into WordPress and approves access. Administrators can check Activity Log and disconnect an app under Connections → Active grants.
+
+== Installation and migration ==
+
+1. Start on staging. Back up the database and plugin folders. Keep MCP Adapter active.
+2. Deactivate Enable Abilities for MCP and MCP OAuth Bridge. Do not use WordPress Delete or bulk delete. Their uninstallers remove shared data. Move the two inactive folders out of wp-content/plugins using the hosting file manager or SFTP.
+3. Upload the Tracsoft AI ZIP under Plugins → Add Plugin and activate it. First activation clears existing bridge grants, pending codes, access tokens and refresh tokens. It retains client registrations, bridge settings, ability choices and the activity log. Later reactivations keep new grants.
+4. In Settings → Tracsoft AI, review Abilities and Connections → OAuth settings. Fresh installs allow administrators by default. Check protected routes and role access before connecting.
+5. Under Connections → Host check, run the check on the deployed site. Confirm the MCP endpoint, discovery and Authorization header pass through the hosting stack. Exclude MCP and OAuth endpoints from caching. The bridge includes /mcp-oauth/ discovery alternatives and optional root fallback routes. Client support varies.
+6. Under Connections → Connect, copy the MCP Adapter server URL. Reconnect each app with OAuth and approve access. Replace old /wp-json/mcp/mcp-oauth-server URLs. Verify discovery and a read operation, then check Active grants and Activity Log.
+7. The old single-admin key is unsupported. WordPress application passwords are independent. Revoke any unused ones in the relevant user profiles.
+
+To roll back, deactivate Tracsoft AI and restore the original plugin folders. Reactivate the original plugins and reconnect users. Deleting Tracsoft AI runs its uninstaller and removes shared data. Restoring an earlier database backup can also restore previously valid credentials.
+
+== Credits and changes ==
+
+Tracsoft combined Enable Abilities for MCP 3.2.1 by Fabio Montenegro (https://mcp.fabiomontenegro.com/) and MCP OAuth Bridge 1.0.0 on December 17, 2026. The original connector UI, OAuth library and single-admin key were removed. The bridge now supplies authentication, connection management and diagnostics in one settings page. Existing ability identifiers and storage names are retained for compatibility.
