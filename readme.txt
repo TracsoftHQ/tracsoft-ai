@@ -1,5 +1,5 @@
 === Tracsoft AI ===
-Version 1.1.0
+Version 1.1.1
 Requires WordPress 6.9 or later, PHP 8.0 or later, HTTPS and the WordPress MCP Adapter.
 License GPL-2.0-or-later. See LICENSE.
 
@@ -30,3 +30,9 @@ To roll back, deactivate Tracsoft AI and restore the original plugin folders. Re
 Tracsoft combined Enable Abilities for MCP 3.2.1 by Fabio Montenegro (https://mcp.fabiomontenegro.com/) and MCP OAuth Bridge 1.0.0 on December 17, 2026. The original connector UI, OAuth library and single-admin key were removed. The bridge now supplies authentication, connection management and diagnostics in one settings page. Existing ability identifiers and storage names are retained for compatibility.
 
 Version 1.1.0 integrates Tracsoft Kadence MCP 1.27.1.4, based on MCP Abilities — Kadence by Joost Adams, under GPL-2.0-or-later. The standalone updater and submenu are omitted. Tracsoft AI supplies the settings page, logging and plugin lifecycle.
+
+== Updates from GitHub ==
+
+Install 1.1.1 manually on older sites by uploading tracsoft-ai.zip through Plugins → Add Plugin and replacing the existing copy. Keep Tracsoft AI active. WordPress will check the public GitHub releases API during plugin update checks. The request identifies the plugin version and does not need a GitHub token. Use Dashboard → Updates → Check again to refresh. Release metadata is cached for five minutes. Automatic installation follows the site's WordPress auto-update settings.
+
+Maintainers should bump both version fields in tracsoft-ai.php and the version in readme.txt. A push to main builds a stable release for each new version. Use the tracsoft-ai.zip release asset for installation.

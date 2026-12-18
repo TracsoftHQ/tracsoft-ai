@@ -2,12 +2,12 @@
 /**
  * Plugin Name: Tracsoft AI
  * Description: Manage WordPress and Kadence abilities, MCP connections and activity with the Tracsoft OAuth bridge.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.9
  * Requires PHP: 8.0
  * Author: Tracsoft
  * Author URI: https://tracsoft.com/
- * Update URI: https://tracsoft.com/plugins/tracsoft-ai/
+ * Update URI: https://github.com/TracsoftHQ/tracsoft-ai
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
@@ -32,7 +32,7 @@ if ( defined( 'EWPA_PLUGIN_FILE' ) || defined( 'MCPOB_FILE' ) || array_intersect
 	return;
 }
 
-define( 'TRACSOFT_AI_VERSION', '1.1.0' );
+define( 'TRACSOFT_AI_VERSION', '1.1.1' );
 define( 'EWPA_VERSION', '3.2.1' );
 define( 'EWPA_PLUGIN_FILE', __FILE__ );
 define( 'EWPA_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
@@ -80,6 +80,7 @@ add_action(
 );
 
 // Includes.
+require_once EWPA_PLUGIN_DIR . 'includes/updates.php';
 require_once EWPA_PLUGIN_DIR . 'includes/activity-log.php';
 require_once EWPA_PLUGIN_DIR . 'includes/admin.php';
 require_once EWPA_PLUGIN_DIR . 'includes/multilanguage.php';
