@@ -1,11 +1,19 @@
 === Tracsoft AI ===
-Version 1.0.0
+Version 1.1.0
 Requires WordPress 6.9 or later, PHP 8.0 or later, HTTPS and the WordPress MCP Adapter.
 License GPL-2.0-or-later. See LICENSE.
 
 An administrator chooses which abilities to expose. Each person connects an AI app with the site's MCP URL, signs into WordPress and approves access. Administrators can check Activity Log and disconnect an app under Connections → Active grants.
 
-== Installation and migration ==
+== Kadence and upgrading from Tracsoft AI 1.0 ==
+
+1. Back up the database and plugins. Deactivate standalone Tracsoft Kadence MCP. Its WordPress Delete action removes saved settings and role permissions. Move its inactive folder outside wp-content/plugins through your host instead.
+2. Upload this ZIP and replace Tracsoft AI 1.0 in place. Existing Tracsoft AI connections stay active. Saved Kadence settings, endpoint choices and role permissions carry over. If the standalone Kadence plugin remains active, the bundled module waits for deactivation.
+3. In Settings → Tracsoft AI → Abilities, expand Kadence. Enable Kadence, choose tools and click Save Kadence settings. There are 24 read tools and 28 write tools. New installations start with all Kadence tools off. Allow administrator writes separately only when needed. The WordPress ability buttons below do not change these settings.
+4. The dedicated endpoint is the default. After enabling at least one tool, copy the Kadence URL from Connections and add it as a separate OAuth connection. The usual path is /wp-json/mcp/kadence. Keep the WordPress connection for general abilities. If a site already uses the shared endpoint, its Kadence tools remain there.
+5. Try kadence/list-blocks with a permitted account and check Activity Log. The module provides MCP access to installed Kadence features. Install the theme, blocks and Pro products separately where needed.
+
+== First installation and migration from standalone plugins ==
 
 1. Start on staging. Back up the database and plugin folders. Keep MCP Adapter active.
 2. Deactivate Enable Abilities for MCP and MCP OAuth Bridge. Do not use WordPress Delete or bulk delete. Their uninstallers remove shared data. Move the two inactive folders out of wp-content/plugins using the hosting file manager or SFTP.
@@ -20,3 +28,5 @@ To roll back, deactivate Tracsoft AI and restore the original plugin folders. Re
 == Credits and changes ==
 
 Tracsoft combined Enable Abilities for MCP 3.2.1 by Fabio Montenegro (https://mcp.fabiomontenegro.com/) and MCP OAuth Bridge 1.0.0 on December 17, 2026. The original connector UI, OAuth library and single-admin key were removed. The bridge now supplies authentication, connection management and diagnostics in one settings page. Existing ability identifiers and storage names are retained for compatibility.
+
+Version 1.1.0 integrates Tracsoft Kadence MCP 1.27.1.4, based on MCP Abilities — Kadence by Joost Adams, under GPL-2.0-or-later. The standalone updater and submenu are omitted. Tracsoft AI supplies the settings page, logging and plugin lifecycle.

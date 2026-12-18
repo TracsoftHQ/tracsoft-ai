@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Tracsoft AI
- * Description: Manage WordPress abilities, MCP connections and activity with the Tracsoft OAuth bridge.
- * Version: 1.0.0
+ * Description: Manage WordPress and Kadence abilities, MCP connections and activity with the Tracsoft OAuth bridge.
+ * Version: 1.1.0
  * Requires at least: 6.9
  * Requires PHP: 8.0
  * Author: Tracsoft
@@ -31,8 +31,8 @@ if ( defined( 'EWPA_PLUGIN_FILE' ) || defined( 'MCPOB_FILE' ) || array_intersect
 	} );
 	return;
 }
-unset( $tracsoft_ai_active );
 
+define( 'TRACSOFT_AI_VERSION', '1.1.0' );
 define( 'EWPA_VERSION', '3.2.1' );
 define( 'EWPA_PLUGIN_FILE', __FILE__ );
 define( 'EWPA_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
@@ -2137,3 +2137,20 @@ register_activation_hook( __FILE__, array( 'MCPOB\\Plugin', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'MCPOB\\Plugin', 'deactivate' ) );
 
 MCPOB\Plugin::boot();
+
+// Only pause the bundled Kadence module when a standalone copy is running.
+$tracsoft_ai_kadence_plugins = array(
+	'tracsoft-kadence-mcp/tracsoft-kadence-mcp.php',
+	'mcp-abilities-kadence/mcp-abilities-kadence.php',
+);
+if ( defined( 'KADENCE_MCP_VERSION' ) || array_intersect( $tracsoft_ai_kadence_plugins, $tracsoft_ai_active ) ) {
+	add_action( 'admin_notices', static function () {
+		if ( current_user_can( 'activate_plugins' ) ) {
+			echo '<div class="notice notice-warning"><p>Deactivate standalone Kadence MCP to use the Kadence controls in Tracsoft AI. Keep its settings by removing the inactive folder through your host.</p></div>';
+		}
+	} );
+} else {
+	define( 'TRACSOFT_AI_KADENCE', true );
+	require_once EWPA_PLUGIN_DIR . 'kadence/bootstrap.php';
+}
+unset( $tracsoft_ai_active, $tracsoft_ai_kadence_plugins );

@@ -405,3 +405,14 @@
 	height: 36px;
 	flex-shrink: 0;
 }
+
+.tsai-kadence summary {
+	padding: 16px;
+	cursor: pointer;
+	background: #f6f7f7;
+}
+.tsai-kadence summary strong { font-size: 15px; }
+.tsai-kadence summary .ewpa-section-count { margin: 0 12px; }
+.tsai-kadence-body { padding: 0 18px 16px; overflow-wrap: anywhere; }
+.tsai-kadence-body .form-table th { width: 26%; }
+.tsai-kadence-body .form-table td { padding-block: 10px; }

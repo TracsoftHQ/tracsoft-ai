@@ -55,6 +55,9 @@ function ewpa_tp_get_seen(): array {
  * @return bool
  */
 function ewpa_tp_is_thirdparty( string $name ): bool {
+	if ( defined( 'TRACSOFT_AI_KADENCE' ) && str_starts_with( $name, 'kadence/' ) ) {
+		return false;
+	}
 	if ( str_starts_with( $name, 'ewpa/' ) || str_starts_with( $name, 'mcp-adapter/' ) ) {
 		return false;
 	}

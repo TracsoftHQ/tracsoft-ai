@@ -158,8 +158,13 @@ class Admin {
 		<?php endif; ?>
 
 		<div class="card">
-			<h2><?php esc_html_e( 'Your MCP server URL', 'mcp-oauth-bridge' ); ?></h2>
+			<h2><?php esc_html_e( 'MCP server URLs', 'mcp-oauth-bridge' ); ?></h2>
 			<?php foreach ( $endpoints as $e ) : ?>
+				<?php if ( str_ends_with( $e, '/mcp/kadence' ) ) : ?>
+					<strong>Kadence</strong>
+				<?php elseif ( str_ends_with( $e, '/mcp/mcp-adapter-default-server' ) ) : ?>
+					<strong>WordPress</strong>
+				<?php endif; ?>
 				<p class="urlbox"><input type="text" readonly value="<?php echo esc_attr( $e ); ?>" onclick="this.select()"><button type="button" class="button" onclick="navigator.clipboard.writeText(this.previousElementSibling.value);this.textContent='<?php echo esc_js( __( 'Copied', 'mcp-oauth-bridge' ) ); ?>'"><?php esc_html_e( 'Copy', 'mcp-oauth-bridge' ); ?></button></p>
 			<?php endforeach; ?>
 			<p class="muted"><?php esc_html_e( 'Paste this URL into the AI app. It will send you to this site’s normal WordPress login, then to an Approve screen. No Jetpack, no WordPress.com account, no Application Passwords.', 'mcp-oauth-bridge' ); ?></p>

@@ -219,14 +219,14 @@ function ewpa_enqueue_admin_assets( $hook_suffix ) {
 		'ewpa-admin',
 		EWPA_PLUGIN_URL . 'assets/css/admin.css',
 		array(),
-		EWPA_VERSION
+		TRACSOFT_AI_VERSION
 	);
 
 	wp_enqueue_script(
 		'ewpa-admin',
 		EWPA_PLUGIN_URL . 'assets/js/admin.js',
 		array(),
-		EWPA_VERSION,
+		TRACSOFT_AI_VERSION,
 		true
 	);
 
@@ -345,6 +345,12 @@ function ewpa_render_settings_page(): void {
 
 		<?php /* ══ TAB: Abilities ══════════════════════════════════════════ */ ?>
 		<div class="ewpa-tab-panel" id="ewpa-tab-abilities" role="tabpanel">
+		<?php
+		if ( defined( 'TRACSOFT_AI_KADENCE' ) && Kadence_MCP_Capabilities::current_user_can( Kadence_MCP_Capabilities::MANAGE ) ) {
+			Kadence_MCP_Settings::render_page();
+		}
+		?>
+		<h2>WordPress abilities</h2>
 		<form method="post" action="">
 			<?php wp_nonce_field( 'ewpa_save_settings', 'ewpa_save_nonce' ); ?>
 			<?php // Marks a form that reports which third-party abilities it offered, even when it offered none. ?>
@@ -726,8 +732,11 @@ function ewpa_render_activity_log_section(): void {
 
 // The standalone uninstallers remove shared tables and settings. Avoid accidental
 // activation or deletion from individual plugin rows during a staged migration.
-foreach ( array( 'enable-abilities-for-mcp/enable-abilities-for-mcp.php', 'mcp-oauth-bridge/mcp-oauth-bridge.php' ) as $legacy_file ) {
+foreach ( array( 'enable-abilities-for-mcp/enable-abilities-for-mcp.php', 'mcp-oauth-bridge/mcp-oauth-bridge.php', 'tracsoft-kadence-mcp/tracsoft-kadence-mcp.php' ) as $legacy_file ) {
 	add_filter( 'plugin_action_links_' . $legacy_file, static function ( $links ) {
+		if ( isset( $links['deactivate'] ) ) {
+			return $links;
+		}
 		unset( $links['activate'], $links['delete'] );
 		$links[] = 'Replaced by Tracsoft AI. Remove the inactive plugin folder through your host to preserve shared data.';
 		return $links;

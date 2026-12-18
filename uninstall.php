@@ -14,6 +14,10 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 require_once __DIR__ . '/bridge/class-util.php';
 require_once __DIR__ . '/bridge/class-store.php';
 
+if ( ! class_exists( 'Kadence_MCP_Capabilities' ) ) {
+	require_once __DIR__ . '/kadence/includes/class-kadence-mcp-capabilities.php';
+}
+
 // ─── Single site cleanup ─────────────────────────────────────────────────────
 
 /**
@@ -22,6 +26,12 @@ require_once __DIR__ . '/bridge/class-store.php';
 function ewpa_uninstall_site(): void {
 	global $wpdb;
 	MCPOB\Store::uninstall();
+	if ( get_option( 'tracsoft_ai_kadence_installed' ) && ! defined( 'KADENCE_MCP_VERSION' ) ) {
+		Kadence_MCP_Capabilities::on_uninstall();
+		foreach ( array( 'kadence_mcp_enabled', 'kadence_mcp_enabled_tools', 'kadence_mcp_endpoint_mode', 'kadence_mcp_admin_write', 'tracsoft_ai_kadence_installed' ) as $option ) {
+			delete_option( $option );
+		}
+	}
 
 	delete_option( 'ewpa_enabled_abilities' );
 	delete_option( 'ewpa_api_key' );
